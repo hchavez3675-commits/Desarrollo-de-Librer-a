@@ -1,0 +1,292 @@
+/* ==========================================================
+   DESIGN SYSTEM - SISTEMA DE RESCATE Y ADOPCIÓN ANIMAL
+   Actividad #5 - Unidad 3 - CSS3 Puro (Sin frameworks)
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   1. CONFIGURACIÓN DEL DESIGN SYSTEM
+   Variables globales, tipografía y box-sizing
+---------------------------------------------------------- */
+:root {
+  /* Paleta de colores principal */
+  --color-primario: #2563eb;    /* Azul - Botón principal */
+  --color-secundario: #6b7280;  /* Gris - Botón secundario */
+  --color-exito: #16a34a;       /* Verde - Éxito / Urgencia Baja */
+  --color-error: #dc2626;       /* Rojo - Peligro / Urgencia Alta */
+  --color-advertencia: #f59e0b; /* Amarillo - Urgencia Media */
+
+  /* Colores neutros */
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-texto: #1e293b;
+  --color-texto-suave: #64748b;
+  --color-borde: #cbd5e1;
+
+  /* Tipografía */
+  --fuente-principal: 'Segoe UI', Arial, Helvetica, sans-serif;
+  --tamano-base: 16px;
+
+  /* Bordes y sombras */
+  --radio-borde: 8px;
+  --radio-card: 12px;
+  --sombra-card: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --sombra-card-hover: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Regla general obligatoria - Modelo de caja */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  font-size: var(--tamano-base);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------
+   2. LAYOUT GENERAL
+---------------------------------------------------------- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.seccion {
+  margin-bottom: 45px;
+}
+
+.seccion h2 {
+  color: var(--color-primario);
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+.demo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.header {
+  background-color: var(--color-primario);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.header h1 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.footer {
+  background-color: var(--color-texto);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* ----------------------------------------------------------
+   3. COMPONENTES - BOTONES
+---------------------------------------------------------- */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--fuente-principal);
+  transition: all 0.3s ease;
+}
+
+/* Variantes */
+.btn-primary {
+  background-color: var(--color-primario);
+  color: white;
+}
+
+.btn-secondary {
+  background-color: var(--color-secundario);
+  color: white;
+}
+
+.btn-danger {
+  background-color: var(--color-error);
+  color: white;
+}
+
+/* Estados: Hover y Focus */
+.btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn:focus {
+  outline: 3px solid var(--color-advertencia);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ----------------------------------------------------------
+   4. COMPONENTES - FORMULARIOS
+---------------------------------------------------------- */
+.form {
+  background-color: var(--color-superficie);
+  padding: 22px;
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.form label {
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  font-size: 15px;
+  font-family: var(--fuente-principal);
+  background-color: white;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al hacer foco */
+.form input:focus,
+.form select:focus {
+  border-color: var(--color-primario);
+  outline: 2px solid var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form input::placeholder {
+  color: #94a3b8;
+}
+
+/* ----------------------------------------------------------
+   5. COMPONENTES - TARJETAS / CARDS
+---------------------------------------------------------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sombra-card-hover);
+}
+
+.card-img {
+  font-size: 64px;
+  text-align: center;
+  padding: 22px;
+  background-color: #dbeafe;
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-text {
+  color: var(--color-texto-suave);
+  font-size: 14.5px;
+}
+
+.card-botones {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.card-botones .btn {
+  flex: 1;
+  padding: 9px 10px;
+  font-size: 14px;
+}
+
+/* ----------------------------------------------------------
+   6. COMPONENTES - BADGES / ALERTAS
+---------------------------------------------------------- */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  width: fit-content;
+  text-align: center;
+}
+
+/* Urgencia */
+.badge-alta { background-color: var(--color-error); }
+.badge-media { background-color: var(--color-advertencia); color: #1e293b; }
+.badge-baja { background-color: var(--color-exito); }
+
+/* Estados extra */
+.badge-exito { background-color: var(--color-exito); }
+.badge-advertencia { background-color: var(--color-advertencia); color: #1e293b; }
+.badge-secundario { background-color: var(--color-secundario); }
+
+/* ----------------------------------------------------------
+   7. RESPONSIVE - Adaptable a celular
+---------------------------------------------------------- */
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-fila .btn {
+    width: 100%;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .card-botones {
+    flex-direction: column;
+  }
+
+  .seccion h2 {
+    font-size: 21px;
+  }
+}
