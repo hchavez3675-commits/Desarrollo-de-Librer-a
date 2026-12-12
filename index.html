@@ -1,84 +1,145 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentación Personal - Holger Chávez</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Holger Chávez</h1>
-        <p>Estudiante de Tecnologías de la Información | Desarrollador Web en formación</p>
-    </header>
 
-    <nav>
-        <ul>
-            <li><a href="#sobre-mi">Sobre mí</a></li>
-            <li><a href="#formacion">Formación Académica</a></li>
-            <li><a href="#habilidades">Habilidades e Intereses</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-        </ul>
-    </nav>
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <h1>🐾 UI Kit - Rescate Animal</h1>
+    <p>Librería de Componentes</p>
+  </header>
 
-    <main>
-        <section id="sobre-mi">
-            <h2>Sobre mí</h2>
-            <article>
-                <h3>Perfil Personal</h3>
-                <p>Hola, soy Holger Chávez, estudiante universitario apasionado por la tecnología y el desarrollo de sistemas informáticos. Me enfoco en aprender buenas prácticas de programación, arquitectura de software y diseño web estructurado.</p>
-                <p>Mi objetivo profesional es contribuir en proyectos tecnológicos que resuelvan problemas reales de la comunidad de manera eficiente y accesible.</p>
-            </article>
-        </section>
+  <main class="container">
 
-        <hr>
+    <!-- ============ 1. BOTONES ============ -->
+    <section class="seccion">
+      <h2>1. Botones</h2>
+      <div class="demo-fila">
+        <button class="btn btn-primary">Adoptar Ahora</button>
+        <button class="btn btn-secondary">Ver Detalles</button>
+        <button class="btn btn-danger">Reportar Emergencia</button>
+      </div>
+    </section>
 
-        <section id="formacion">
-            <h2>Formación Académica</h2>
-            <article>
-                <h3>Estudios Actuales</h3>
-                <ul>
-                    <li><strong>Ingeniería en Tecnologías de la Información</strong> - Universidad Técnica de Manabí(En curso)</li>
-                    <li><strong>Bachiller Técnico en Informática</strong> - Unidad Educativa Tulcán (2022)</li>
-                </ul>
-            </article>
-        </section>
+    <!-- ============ 2. FORMULARIOS ============ -->
+    <section class="seccion">
+      <h2>2. Formulario de Adopción</h2>
 
-        <hr>
+      <form class="form">
+        <label for="nombre">Nombre del adoptante</label>
+        <input type="text" id="nombre" placeholder="Ej: María López" required>
 
-        <section id="habilidades">
-            <h2>Habilidades e Intereses</h2>
-            <article>
-                <h3>Competencias Técnicas</h3>
-                <ul>
-                    <li>Maquetación semántica en HTML5</li>
-                    <li>Control de versiones con Git y GitHub</li>
-                    <li>Lógica de programación y bases de datos</li>
-                    <li>Trabajo en equipo y resolución de problemas</li>
-                </ul>
-            </article>
-            <article>
-                <h3>Pasatiempos</h3>
-                <p>En mi tiempo libre disfruto leer sobre innovación tecnológica, practicar deportes al aire libre y aprender nuevas herramientas de desarrollo.</p>
-            </article>
-        </section>
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" placeholder="ejemplo@correo.com" required>
 
-        <hr>
+        <label for="ciudad">Ciudad</label>
+        <select id="ciudad">
+          <option value="">Selecciona tu ciudad</option>
+          <option>Manta</option>
+          <option>Portoviejo</option>
+          <option>Montecristi</option>
+          <option>Jipijapa</option>
+        </select>
 
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <article>
-                <h3>Información de Ubicación y Redes</h3>
-                <ul>
-                    <li><strong>Ciudad:</strong> Manta, Ecuador</li>
-                    <li><strong>Correo electrónico:</strong> <a href="mailto:hchavez3675@utm.edu.ec">hchavez3675@utm.edu.ec</a></li>
-                    <li><strong>GitHub:</strong> <a href="https://github.com/usuario" target="_blank" rel="noopener noreferrer">github.com/usuario</a></li>
-                </ul>
-            </article>
-        </section>
-    </main>
+        <label for="animal">Animal que deseas adoptar</label>
+        <select id="animal">
+          <option>Max - Perro</option>
+          <option>Luna - Gata</option>
+          <option>Rocky - Perro</option>
+        </select>
 
-    <footer>
-        <p>&copy; 2026 Holger Chávez. Todos los derechos reservados.</p>
-    </footer>
+        <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+      </form>
+    </section>
+
+    <!-- ============ 3. CARDS ============ -->
+    <section class="seccion">
+      <h2>3. Tarjetas de Animales</h2>
+
+      <div class="cards-grid">
+
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="card-img">🐶</div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Max</h3>
+              <span class="badge badge-alta">Alta</span>
+            </div>
+            <p class="card-text">Perro • 2 años • Manta</p>
+            <p class="card-text">Rescatado del malecón. Muy cariñoso y juguetón.</p>
+            <div class="card-botones">
+              <button class="btn btn-primary">Adoptar</button>
+              <button class="btn btn-secondary">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="card-img">🐱</div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Luna</h3>
+              <span class="badge badge-media">Media</span>
+            </div>
+            <p class="card-text">Gata • 1 año • Portoviejo</p>
+            <p class="card-text">Tranquila, le gusta dormir y estar en casa.</p>
+            <div class="card-botones">
+              <button class="btn btn-primary">Adoptar</button>
+              <button class="btn btn-secondary">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="card-img">🐶</div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Rocky</h3>
+              <span class="badge badge-baja">Baja</span>
+            </div>
+            <p class="card-text">Perro • 4 años • Montecristi</p>
+            <p class="card-text">Ya está vacunado y esterilizado. Muy fiel.</p>
+            <div class="card-botones">
+              <button class="btn btn-primary">Adoptar</button>
+              <button class="btn btn-secondary">Detalles</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ 4. BADGES / ALERTAS ============ -->
+    <section class="seccion">
+      <h2>4. Alertas de Urgencia</h2>
+      <div class="demo-fila">
+        <span class="badge badge-alta">Urgencia Alta - Necesita hogar urgente</span>
+        <span class="badge badge-media">Urgencia Media - En espera</span>
+        <span class="badge badge-baja">Urgencia Baja - Estable</span>
+      </div>
+      <br>
+      <div class="demo-fila">
+        <span class="badge badge-exito">Disponible</span>
+        <span class="badge badge-advertencia">En Proceso</span>
+        <span class="badge badge-secundario">Adoptado</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <p>UI Kit v1.0 - Sistema de Rescate y Adopción | Desarrollo de Sistemas Informáticos</p>
+    <p>CSS3 Puro - Sin frameworks</p>
+  </footer>
+
 </body>
 </html>
